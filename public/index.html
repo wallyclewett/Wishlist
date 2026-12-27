@@ -4,38 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wishlist</title>
+  <meta name="description" content="Things I want, in lit shop windows on a wet street at night.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0c0e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="masthead">
+  <header class="plate">
     <h1>Wishlist</h1>
-    <p id="summary" class="summary"></p>
+    <p id="summary"></p>
   </header>
 
-  <main>
-    <ul id="grid" class="grid"></ul>
+  <main id="street" class="street">
+    <div id="stage" class="stage">
+      <div id="row" class="row"></div>
+      <nav id="steps" class="steps" aria-label="Along the street" hidden>
+        <button id="back" type="button"></button>
+        <button id="onward" type="button"></button>
+      </nav>
+    </div>
     <p id="message" class="message" hidden></p>
+    <noscript><p class="message">Turn on JavaScript to see the wishlist.</p></noscript>
   </main>
 
-  <dialog id="detail" class="detail" aria-labelledby="detail-name">
-    <button class="close" type="button" data-close aria-label="Close">&times;</button>
-    <div class="gallery">
-      <div class="stage">
-        <div id="track" class="track" tabindex="0" aria-label="Photos"></div>
-        <button id="prev" class="step prev" type="button" aria-label="Previous photo">&#8592;</button>
-        <button id="next" class="step next" type="button" aria-label="Next photo">&#8594;</button>
-      </div>
-      <div id="thumbs" class="thumbs"></div>
-    </div>
-    <div class="facts">
-      <h2 id="detail-name"></h2>
-      <p id="detail-price" class="tag"></p>
-      <p id="detail-description" class="description"></p>
-      <a id="detail-link" class="button" target="_blank" rel="noopener noreferrer"></a>
-    </div>
+  <dialog id="directory" class="directory" aria-labelledby="directory-title">
+    <h2 id="directory-title">Wishlist</h2>
+    <ul id="directory-list"></ul>
+    <button class="round close" type="button" data-close aria-label="Close">&#215;</button>
+  </dialog>
+
+  <dialog id="viewer" class="viewer" aria-label="Photos">
+    <div id="track" class="track" tabindex="0" aria-label="Photos"></div>
+    <div id="thumbs" class="thumbs"></div>
+    <button id="prev" class="round prev" type="button" aria-label="Previous photo">&#8592;</button>
+    <button id="next" class="round next" type="button" aria-label="Next photo">&#8594;</button>
+    <button class="round close" type="button" data-close aria-label="Close">&#215;</button>
   </dialog>
 
   <script type="module" src="app.js"></script>
