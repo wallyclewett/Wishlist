@@ -36,6 +36,7 @@ Take the name, price and photos from the product page or the owner. Never guess 
 - The first photo gets the biggest window. A photo of the thing in use, or somewhere with some atmosphere, looks best there.
 - Photos on a plain white background are cut out and stood in a lit display box. Leave the white space around the product: don't crop it.
 - Avoid photos with text or watermarks on them, and collages.
+- If a photo has white bars above and below it, or at its sides, cut them off: `-shave 0x100` takes 100 pixels off the top and the bottom.
 - The first seven get a window each. Any more can be seen by opening a photo.
 
 Shrink each photo before saving it, to keep the repo small:
@@ -54,7 +55,7 @@ Delete its entry and its photos. `npm test` reports any photo left behind.
 
 - `app.js`: builds the shops, lights them, and handles walking along the street and opening photos. Shop colours are in `PAINTS`.
 - `street.js`: the tiled wall and wet pavement, drawn with WebGL. It reflects a small drawing of the lit windows.
-- `photos.js`: works out whether a photo has a plain background and where it goes in its window.
+- `photos.js`: works out whether a photo has a plain background, the outline of the product, and where it goes in its window.
 - `signs.js`: stretches each name to fill its sign.
 - `style.css`: the shopfronts. There are three layouts, described there.
 

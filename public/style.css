@@ -122,7 +122,7 @@ button.pane:hover { filter: brightness(1.07); }
 .warming .door { will-change: filter; }
 
 /* A display box, for photos on a plain background: back wall, ceiling and floor. */
-.room, .shadow { position: absolute; display: none; }
+.room, .shadow, .body { position: absolute; display: none; }
 .plain .room {
   --l: calc(7% + var(--look, 0) * 1.7px);
   --r: calc(93% + var(--look, 0) * 1.7px);
@@ -146,6 +146,13 @@ button.pane:hover { filter: brightness(1.07); }
   display: block;
   background: radial-gradient(50% 50%, rgb(50 25 10 / 0.5), transparent);
   transform: translate(calc(var(--look, 0) * 1px), -50%);
+}
+/* Goes behind the product, in its shape, so the box does not show through it. */
+.plain .body {
+  display: block;
+  background: color-mix(in oklab, #fff 55%, var(--room));
+  mask-size: 100% 100%;
+  transform: translateX(calc(var(--look, 0) * 1px));
 }
 .plain img { mix-blend-mode: multiply; }
 .note, .more { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font: 700 1.1rem/1.2 var(--signs); }

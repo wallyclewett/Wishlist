@@ -101,14 +101,15 @@ function buildPane(shop, file, i) {
   const { item } = shop;
   const img = el('img', { alt: '', decoding: 'async' });
   const shadow = el('span', { className: 'shadow', hidden: true });
+  const body = el('span', { className: 'body' });
   const button = el('button', {
     type: 'button',
     className: 'pane',
     ariaLabel: `${item.name}, photo ${i + 1} of ${item.photos.length}`,
-  }, displayBox(), shadow, img);
+  }, displayBox(), shadow, body, img);
   const spare = item.photos.length - MAX_PANES;
   if (i === MAX_PANES - 1 && spare > 0) button.append(el('span', { className: 'more', textContent: `+${spare}` }));
-  const pane = { el: button, img, shadow, src: `data/photos/${file}`, photo: null, litAt: null, on: 0, warm: 0, look: 0 };
+  const pane = { el: button, img, shadow, body, src: `data/photos/${file}`, photo: null, litAt: null, on: 0, warm: 0, look: 0 };
   button.addEventListener('click', () => openViewer(shop, i, button));
   for (const [event, near] of [['pointerenter', true], ['pointerleave', false]]) {
     button.addEventListener(event, () => {
@@ -157,10 +158,11 @@ function wake(shop) {
 // Puts a photo in its window.
 function fill(pane) {
   if (!pane.img || !pane.photo || !pane.box) return;
-  const { photo, img, shadow } = pane;
+  const { photo, img, shadow, body } = pane;
   const spot = place(photo, pane.box.w, pane.box.h);
   pane.spot = spot;
-  Object.assign(img.style, { left: `${spot.x}px`, top: `${spot.y}px`, width: `${spot.w}px`, height: `${spot.h}px` });
+  for (const part of [img, body]) Object.assign(part.style, { left: `${spot.x}px`, top: `${spot.y}px`, width: `${spot.w}px`, height: `${spot.h}px` });
+  body.style.maskImage = photo.body ?? '';
   img.style.filter = photo.plain ? `brightness(${photo.lift.toFixed(3)})` : '';
   shadow.hidden = !spot.stands;
   if (spot.stands) {
@@ -699,10 +701,11 @@ function buildFigure(shop, file, i) {
   const dress = (photo) => {
     if (!photo.plain || !photo.small) return;
     const shadow = el('span', { className: 'shadow', hidden: true });
-    const box = el('div', { className: 'pane plain big' }, displayBox(), shadow);
+    const body = el('span', { className: 'body' });
+    const box = el('div', { className: 'pane plain big' }, displayBox(), shadow, body);
     view.figure.replaceChildren(box);
     box.append(img);
-    Object.assign(view, { el: box, shadow, photo });
+    Object.assign(view, { el: box, shadow, body, photo });
     $('thumbs').children[i]?.classList.add('plain');
   };
   const known = shop.panes[i]?.photo;
