@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "apple-homeview",
+    "name": "Apple HomeView",
+    "price": 449,
+    "link": "https://www.apple.com/au/shop/buy-home/apple-homeview",
+    "description": "Apple's smart home display: a 7-inch screen with Siri, for running the house and playing music and video.",
+    "photos": []
+  }
+]
