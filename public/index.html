@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>Wishlist</h1>
+    <p id="summary" class="summary"></p>
+  </header>
+
+  <main>
+    <ul id="grid" class="grid"></ul>
+    <p id="message" class="message" hidden></p>
+  </main>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-name">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="gallery">
+      <div class="stage">
+        <div id="track" class="track" tabindex="0" aria-label="Photos"></div>
+        <button id="prev" class="step prev" type="button" aria-label="Previous photo">&#8592;</button>
+        <button id="next" class="step next" type="button" aria-label="Next photo">&#8594;</button>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+    <div class="facts">
+      <h2 id="detail-name"></h2>
+      <p id="detail-price" class="tag"></p>
+      <p id="detail-description" class="description"></p>
+      <a id="detail-link" class="button" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
