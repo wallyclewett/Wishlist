@@ -49,6 +49,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 h1 { font: 800 1.15rem/1.2 var(--signs); font-stretch: 125%; }
 #summary { font-size: 0.95rem; line-height: 1.2; }
+#summary:empty { display: none; }
 #summary button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
 #summary button::after { content: ''; position: absolute; inset: 0; }
 #summary button:hover { text-decoration-thickness: 2px; }
@@ -71,6 +72,7 @@ h1 { font: 800 1.15rem/1.2 var(--signs); font-stretch: 125%; }
     0 0 0.6em color-mix(in srgb, var(--lamp) 38%, transparent);
 }
 .sign span, .price span { display: block; width: max-content; white-space: nowrap; }
+.sign span + span { margin-top: 0.05em; }
 .ruler { position: absolute; visibility: hidden; white-space: nowrap; font: 800 100px var(--signs); letter-spacing: -0.01em; }
 
 /* The shopfront */

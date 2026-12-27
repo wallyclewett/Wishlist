@@ -246,6 +246,7 @@ export function createStreet(onRestore) {
   const pen = map.getContext('2d');
   let quality = Math.min(devicePixelRatio || 1, 1.5); // Canvas pixels per CSS pixel.
   let paints = 0;
+  let timings = [];
   let measuring = true;
 
   return {
@@ -306,11 +307,15 @@ export function createStreet(onRestore) {
       // Reading a pixel back makes the browser wait for the paint to finish.
       if (!measuring || !scene.time || ++paints < 4) return;
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-      const took = performance.now() - start;
-      if (took > FAST && quality > 0.5) quality = Math.max(0.5, quality * 0.75);
-      else {
+      timings.push(performance.now() - start);
+      const best = Math.min(...timings);
+      if (best > FAST && best < SLOW && timings.length < 3) return; // It may only be busy. Try again.
+      timings = [];
+      if (best <= FAST || quality === 0.5) {
         measuring = false;
-        this.slow = took > SLOW;
+        this.slow = best > SLOW;
+      } else {
+        quality = Math.max(0.5, quality * (best > SLOW ? 0.5 : 0.75));
       }
     },
   };

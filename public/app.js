@@ -41,6 +41,9 @@ function money(amount) {
   }).format(amount);
 }
 
+// Proper apostrophes. After a number it means feet, so leave that alone.
+const neat = (text) => text.replace(/(?<!\d)'/g, '\u2019');
+
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const mix = (a, b, share) => a + (b - a) * share;
 
@@ -65,7 +68,7 @@ function buildShop(item, index, all) {
   });
   const buy = el('a', { className: 'buy', href: item.link, target: '_blank', rel: 'noopener noreferrer' }, 'Buy at ', seller);
   const door = el('div', { className: 'door' }, el('div', { className: 'leaf' }, glass, buy));
-  shop.door = { el: door, glass, litAt: null, on: 0, open: 0, opening: false };
+  shop.door = { el: door, glass, buy, litAt: null, on: 0, open: 0, opening: false };
   for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
     buy.addEventListener(event, () => {
       shop.door.opening = event === 'pointerenter' || buy.matches(':focus-visible');
@@ -219,6 +222,7 @@ function layout() {
     }
     shop.door.box = inside(shop.door.el);
     shop.door.pane = inside(shop.door.glass);
+    shop.door.plate = inside(shop.door.buy);
     shop.ground = inside(shop.pavement).y;
     shop.frontBox = inside(shop.front);
     shop.letters = [...shop.sign.children].map(inside);
@@ -345,13 +349,15 @@ function drawLights(pen, shop, left) {
     pen.restore();
   }
 
-  const { box, pane, on, open } = shop.door;
+  const { box, pane, plate, on, open } = shop.door;
   pen.globalAlpha = on * 0.6;
   pen.fillStyle = toCss(paint);
   pen.fillRect(left + box.x, box.y, box.w, box.h);
   pen.globalAlpha = on;
   pen.fillStyle = toCss(room);
   pen.fillRect(left + pane.x, pane.y, pane.w, pane.h);
+  pen.fillStyle = '#17120e';
+  pen.fillRect(left + plate.x, plate.y, plate.w, plate.h);
   pen.globalAlpha = open;
   pen.fillStyle = '#fff';
   pen.fillRect(left + box.x, box.y, box.w * 0.2, box.h);
@@ -778,7 +784,7 @@ function say(message) {
 try {
   const response = await loading;
   if (!response.ok) throw new Error(response.statusText);
-  const items = await response.json();
+  const items = (await response.json()).map((item) => ({ ...item, name: neat(item.name), description: neat(item.description) }));
   // Signs are measured to fit, so their typeface has to be here first.
   await Promise.all([document.fonts.load('800 40px Anybody'), document.fonts.load('400 16px Archivo')]).catch(() => {});
 
