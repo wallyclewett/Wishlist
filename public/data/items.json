@@ -4,7 +4,13 @@
     "name": "Apple HomeView",
     "price": 449,
     "link": "https://www.apple.com/au/shop/buy-home/apple-homeview",
-    "description": "Apple's smart home display: a 7-inch screen with Siri, for running the house and playing music and video.",
-    "photos": []
+    "description": "Apple's smart home display: a 7-inch screen on a speaker base that tilts. It runs the smart home, plays music and makes FaceTime calls.",
+    "photos": [
+      "apple-homeview-1.jpg",
+      "apple-homeview-2.jpg",
+      "apple-homeview-3.jpg",
+      "apple-homeview-4.jpg",
+      "apple-homeview-5.jpg"
+    ]
   }
 ]
