@@ -46,7 +46,21 @@ Shrink each photo before saving it, to keep the repo small:
 convert SOURCE -auto-orient -resize '1600x1600>' -background white -flatten -strip -quality 82 docs/data/photos/short-name-1.jpg
 ```
 
-Look at each saved photo to confirm it shows the right product. Then run `npm test`, look at the site, commit and push. GitHub Pages serves `main`, so an item goes live once it is there: offer to merge it.
+Look at each saved photo to confirm it shows the right product. Then run `npm test`, look at the site, commit, and put it live.
+
+## Going live
+
+GitHub Pages serves `main` at https://wallyclewett.github.io/wishlist/ and updates it a few minutes after each push.
+
+New items go straight to `main`. The owner has given permission for this, so don't ask first and don't open a pull request:
+
+```sh
+git fetch origin main && git merge --no-edit origin/main && npm test && git push origin HEAD:main
+```
+
+If `items.json` conflicts, keep both sides' items. Once the new item shows up in https://wallyclewett.github.io/wishlist/data/items.json, give the owner its link, such as https://wallyclewett.github.io/wishlist/#short-name.
+
+The permission covers new items only. If the branch holds anything else, such as a design change, ask before it goes to `main`.
 
 ## Removing an item
 

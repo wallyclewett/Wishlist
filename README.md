@@ -16,8 +16,6 @@ npm start
 
 Then open http://localhost:3000. This needs Python 3.
 
-## Put it online
+## Where it lives
 
-GitHub Pages can serve the site from this repo. In the repo's settings, open Pages, choose "Deploy from a branch", then pick `main` and `/docs`. From then on, every change to `main` updates the site within a few minutes.
-
-The address ends in the repo's name: https://wallyclewett.github.io/wishlist/
+The site is at https://wallyclewett.github.io/wishlist/. GitHub Pages serves it from the `docs` folder on `main`, and updates it a few minutes after each change.
