@@ -193,7 +193,7 @@ try {
   if (items.length) {
     list.replaceChildren(...items.map((item) => buildThing({ ...item, name: neat(item.name), description: neat(item.description) })));
     // The browser looked for the address's item before the list was here, so look again.
-    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } else {
     say('Nothing here yet.');
   }
