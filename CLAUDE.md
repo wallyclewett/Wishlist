@@ -1,6 +1,6 @@
 # Wishlist
 
-A static site showing things the owner wants to buy, as a street of shops at night. The owner adds items by asking Claude Code. There is no build step and nothing to install: `public/` is the whole site.
+A static site showing things the owner wants to buy: photos, name, price, description and a link. The owner adds items by asking Claude Code. There is no build step and nothing to install: `public/` is the whole site.
 
 - `public/data/items.json`: the list, in the order shown
 - `public/data/photos/`: the photos
@@ -23,21 +23,22 @@ Put new items at the top of `items.json`:
 ```
 
 - `id`: lower-case words joined by hyphens. It is the item's web address (`/#short-name`), so don't change it later.
-- `name`: this is the shop's sign, so keep it short. Use the brand and product, and leave out sizes, colours and model codes unless they matter.
-- `price`: Australian dollars, as a number. Use `null` if unknown. If the shop lists another currency, ask the owner.
+- `name`: set in large type, so keep it short. Use the brand and product, and leave out sizes, colours and model codes unless they matter.
+- `price`: Australian dollars, as a number. Use `null` if unknown, and the page leaves the price out. If the shop lists another currency, ask the owner.
 - `link`: the product page, without tracking parameters such as `utm_source`.
-- `description`: one to three plain sentences in Australian English, under about 200 characters so it is easy to read on the shop's door. Use the owner's words if they gave any. Don't paste the shop's marketing copy.
+- `description`: one to three plain sentences in Australian English, under about 200 characters. Use the owner's words if they gave any. Don't paste the shop's marketing copy.
 - `photos`: aim for three to five. Use `[]` if there are none.
 
 Take the name, price and photos from the product page or the owner. Never guess a price or use a photo of a different product. If the page or its photos can't be reached, say so and ask the owner to attach photos or give the details.
 
 ### Choosing photos
 
-- The first photo gets the biggest window. A photo of the thing in use, or somewhere with some atmosphere, looks best there.
-- Photos on a plain white background are cut out and stood in a lit display box. Leave the white space around the product: don't crop it.
+- The first photo is the biggest, and its main colour tints the tiles. A photo of the thing in use, or somewhere with some atmosphere, looks best there.
+- Photos on a plain white background are shown on a tinted tile, scaled to fit. Leave the white space around the product: don't crop it.
+- Other photos fill their tile, which trims their edges. Choose ones with the product near the middle.
 - Avoid photos with text or watermarks on them, and collages.
 - If a photo has white bars above and below it, or at its sides, cut them off: `-shave 0x100` takes 100 pixels off the top and the bottom.
-- The first seven get a window each. Any more can be seen by opening a photo.
+- The first seven get a tile each. Any more can be seen by opening a photo.
 
 Shrink each photo before saving it, to keep the repo small:
 
@@ -53,10 +54,10 @@ Delete its entry and its photos. `npm test` reports any photo left behind.
 
 ## Changing the design
 
-- `app.js`: builds the shops, lights them, and handles walking along the street and opening photos. Shop colours are in `PAINTS`.
-- `street.js`: the tiled wall and wet pavement, drawn with WebGL. It reflects a small drawing of the lit windows.
-- `photos.js`: works out whether a photo has a plain background, the outline of the product, and where it goes in its window.
-- `signs.js`: stretches each name to fill its sign.
-- `style.css`: the shopfronts. There are three layouts, described there.
+The owner wants it to look great but stay calm. An earlier version, a street of shops at night, was "too over the top". Big photos, good type and white space do the work here. The only colour comes from the photos, and the only movement is a photo fading in or opening.
+
+- `app.js`: builds the list, puts photos in their tiles and opens them up close.
+- `photos.js`: works out whether a photo has a plain background, where the product is, its main colour, and where it goes in its tile.
+- `style.css`: the look. The small photos sit beside the main one on computers, and below it on phones and tablets.
 
 Check any change at phone, tablet and desktop sizes, with one item and with several, and with reduced motion on.

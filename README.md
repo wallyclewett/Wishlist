@@ -1,6 +1,6 @@
 # Wishlist
 
-Window shopping at night. Everything I want has its own shop on a wet street: its photos are in the windows, its name is the sign, and the door has a description, the price and a link to buy it. The more I want, the longer the street gets.
+Things I want, each with photos, a description, a price and a link to buy it.
 
 To add something, open this repo in Claude Code and say what you want, for example:
 

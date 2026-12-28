@@ -4,43 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wishlist</title>
-  <meta name="description" content="Things I want, in lit shop windows on a wet street at night.">
+  <meta name="description" content="Things I want, with photos, prices and links to buy them.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0a0c0e">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="plate">
+  <header>
     <h1>Wishlist</h1>
-    <p id="summary"></p>
   </header>
 
-  <main id="street" class="street">
-    <div id="stage" class="stage">
-      <div id="row" class="row"></div>
-      <nav id="steps" class="steps" aria-label="Along the street" hidden>
-        <button id="back" type="button"></button>
-        <button id="onward" type="button"></button>
-      </nav>
-    </div>
-    <p id="message" class="message" hidden></p>
+  <main id="list">
     <noscript><p class="message">Turn on JavaScript to see the wishlist.</p></noscript>
   </main>
 
-  <dialog id="directory" class="directory" aria-labelledby="directory-title">
-    <h2 id="directory-title">Wishlist</h2>
-    <ul id="directory-list"></ul>
-    <button class="round close" type="button" data-close aria-label="Close">&#215;</button>
-  </dialog>
-
   <dialog id="viewer" class="viewer" aria-label="Photos">
-    <div id="track" class="track" tabindex="0" aria-label="Photos"></div>
-    <div id="thumbs" class="thumbs"></div>
+    <div id="track" class="track" tabindex="0" role="group" aria-label="Photos"></div>
     <button id="prev" class="round prev" type="button" aria-label="Previous photo">&#8592;</button>
     <button id="next" class="round next" type="button" aria-label="Next photo">&#8594;</button>
-    <button class="round close" type="button" data-close aria-label="Close">&#215;</button>
+    <button id="close" class="round close" type="button" aria-label="Close">&#215;</button>
   </dialog>
 
   <script type="module" src="app.js"></script>

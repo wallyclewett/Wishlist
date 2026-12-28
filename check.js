@@ -5,8 +5,8 @@ import path from 'node:path';
 const dataDir = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, 'public/data'));
 const photosDir = path.join(dataDir, 'photos');
 const MAX_PHOTO_KB = 600;
-const MAX_NAME = 80; // Characters that fit on a shop's sign.
-const MAX_DESCRIPTION = 300; // Characters that fit on a shop's door.
+const MAX_NAME = 80; // Characters. Names are set in large type.
+const MAX_DESCRIPTION = 300; // Characters.
 const FIELDS = ['id', 'name', 'price', 'link', 'description', 'photos'];
 
 const problems = [];
