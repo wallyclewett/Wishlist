@@ -18,4 +18,6 @@ Then open http://localhost:3000. This needs Python 3.
 
 ## Put it online
 
-The site is the `public` folder. Point any static host at it, with no build command.
+GitHub Pages can serve the site from this repo. In the repo's settings, open Pages, choose "Deploy from a branch", then pick `main` and `/docs`. From then on, every change to `main` updates the site within a few minutes.
+
+The address ends in the repo's name: https://wallyclewett.github.io/wishlist/

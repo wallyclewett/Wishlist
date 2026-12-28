@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dataDir = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, 'public/data'));
+const dataDir = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, 'docs/data'));
 const photosDir = path.join(dataDir, 'photos');
 const MAX_PHOTO_KB = 600;
 const MAX_NAME = 80; // Characters. Names are set in large type.

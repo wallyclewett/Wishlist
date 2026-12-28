@@ -1,9 +1,9 @@
 # Wishlist
 
-A static site showing things the owner wants to buy: photos, name, price, description and a link. The owner adds items by asking Claude Code. There is no build step and nothing to install: `public/` is the whole site.
+A static site showing things the owner wants to buy: photos, name, price, description and a link. The owner adds items by asking Claude Code. There is no build step and nothing to install: `docs/` is the whole site. GitHub Pages only serves a folder with that name, so don't rename it.
 
-- `public/data/items.json`: the list, in the order shown
-- `public/data/photos/`: the photos
+- `docs/data/items.json`: the list, in the order shown
+- `docs/data/photos/`: the photos
 - `check.js`: checks the data (`npm test`)
 - `npm start`: shows the site at http://localhost:3000
 
@@ -43,10 +43,10 @@ Take the name, price and photos from the product page or the owner. Never guess 
 Shrink each photo before saving it, to keep the repo small:
 
 ```sh
-convert SOURCE -auto-orient -resize '1600x1600>' -background white -flatten -strip -quality 82 public/data/photos/short-name-1.jpg
+convert SOURCE -auto-orient -resize '1600x1600>' -background white -flatten -strip -quality 82 docs/data/photos/short-name-1.jpg
 ```
 
-Look at each saved photo to confirm it shows the right product. Then run `npm test`, look at the site, commit and push.
+Look at each saved photo to confirm it shows the right product. Then run `npm test`, look at the site, commit and push. GitHub Pages serves `main`, so an item goes live once it is there: offer to merge it.
 
 ## Removing an item
 
