@@ -1,5 +1,18 @@
 [
   {
+    "id": "bok-sail-away-towel",
+    "name": "Bok Beach Life Sail Away Towel",
+    "price": 49.99,
+    "link": "https://bokbeachlife.com.au/collections/sand-free-beach-towels/products/sail-away-sand-free-towel",
+    "description": "A beach towel that sheds sand and dries fast, with sailboats on one side and stripes on the other. It measures 160 x 80 cm and comes with a matching bag.",
+    "photos": [
+      "bok-sail-away-towel-1.jpg",
+      "bok-sail-away-towel-2.jpg",
+      "bok-sail-away-towel-3.jpg",
+      "bok-sail-away-towel-4.jpg"
+    ]
+  },
+  {
     "id": "apple-homeview",
     "name": "Apple HomeView",
     "price": 449,
