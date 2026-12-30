@@ -1,5 +1,17 @@
 [
   {
+    "id": "ryobi-workshop-blower",
+    "name": "Ryobi 18V ONE+ Workshop Blower",
+    "price": 69,
+    "link": "https://www.bunnings.com.au/ryobi-18v-one-workshop-blower-tool-only_p6210741",
+    "description": "A small cordless blower for clearing sawdust off benches and out of the shed. It has three speeds and runs on any Ryobi ONE+ battery, sold separately.",
+    "photos": [
+      "ryobi-workshop-blower-1.jpg",
+      "ryobi-workshop-blower-2.jpg",
+      "ryobi-workshop-blower-3.jpg"
+    ]
+  },
+  {
     "id": "bok-sail-away-towel",
     "name": "Bok Beach Life Sail Away Towel",
     "price": 49.99,
