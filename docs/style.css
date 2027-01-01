@@ -112,7 +112,7 @@ h2 { text-wrap: balance; }
   .text { flex-direction: column; margin-top: 1.1rem; }
   .about { margin-top: 0.6rem; font-size: 1.125rem; }
   header { padding-top: 1.1rem; }
-  nav { flex: 0 0 calc(100% + 2 * var(--edge)); margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); }
+  nav { gap: 1.1rem; flex: 0 0 calc(100% + 2 * var(--edge)); margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); }
   .get { flex-flow: row wrap; align-items: center; gap: 0.6rem 1.25rem; }
   .buy { flex: auto; }
 }

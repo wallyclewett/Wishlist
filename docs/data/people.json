@@ -1,4 +1,6 @@
 [
   { "id": "wally", "name": "Wally" },
+  { "id": "remi", "name": "Remi" },
+  { "id": "leyla", "name": "Leyla" },
   { "id": "lauren", "name": "Lauren" }
 ]

@@ -69,7 +69,7 @@ The permission covers new items only. If the branch holds anything else, such as
 
 Each person in `people.json` has an `id` and a `name`, and gets a link beside the title. The `id` is the address of their list (`/#lauren`), so don't change it later, and don't give a person and an item the same one.
 
-This site and its repo are public. The children appear by initial or nickname only. Never put their real names, ages, birthdays, school or photos in the site, commit messages or branch names.
+This site and its repo are public. The owner chose the names in `people.json`, so use the children's names only as they appear there. Never put their surnames, ages, birthdays, school or photos in the site, commit messages or branch names.
 
 ## Removing an item
 
