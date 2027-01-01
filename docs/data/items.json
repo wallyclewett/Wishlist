@@ -1,5 +1,16 @@
 [
   {
+    "id": "bug-a-salt",
+    "for": "wally",
+    "name": "Bug-A-Salt 3.0",
+    "price": 89.99,
+    "link": "https://www.bugasalt.com.au/products/bug-a-salt-3-0-yellow",
+    "description": "A pump-action gun that takes out flies with a pinch of table salt. It needs no batteries and gets about 80 shots from one fill. This is the classic yellow one.",
+    "photos": [
+      "bug-a-salt-1.jpg"
+    ]
+  },
+  {
     "id": "belkin-iphone-mount",
     "for": "wally",
     "name": "Belkin iPhone Mount for Apple TV",
