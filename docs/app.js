@@ -1,10 +1,10 @@
-// Builds the list from data/items.json, and shows photos up close.
+// Builds the list from data/items.json, shows one person's things or everyone's, and shows photos up close.
 
 import { place, study } from './photos.js';
 
 const MAX_TILES = 7; // The most photos an item shows in the list. Opening one shows the rest.
 
-const [list, viewer, track, prev, next, close] = ['list', 'viewer', 'track', 'prev', 'next', 'close']
+const [list, nav, viewer, track, prev, next, close] = ['list', 'people', 'viewer', 'track', 'prev', 'next', 'close']
   .map((id) => document.getElementById(id));
 
 function el(tag, props = {}, ...children) {
@@ -28,7 +28,7 @@ const label = (item, i) => `${item.name}, photo ${i + 1} of ${item.photos.length
 
 /* The list */
 
-function buildThing(item) {
+function buildThing(item, owner) {
   const thing = el('article', { className: 'thing', id: item.id, ariaLabel: item.name });
 
   if (item.photos.length) {
@@ -39,6 +39,7 @@ function buildThing(item) {
   }
 
   const what = el('div', { className: 'what' }, el('h2', { textContent: item.name }));
+  what.append(el('p', { className: 'whose', textContent: `For ${owner.name}` }));
   if (item.description) what.append(el('p', { className: 'about', textContent: item.description }));
 
   const get = el('div', { className: 'get' });
@@ -182,21 +183,53 @@ addEventListener('keydown', (event) => {
   step(by);
 });
 
-/* Start */
+/* Whose list */
+
+const EVERYONE = { id: 'everyone', name: 'Everyone' };
 
 const say = (message) => list.replaceChildren(el('p', { className: 'message', textContent: message }));
 
+// The address says what to show: a person (#lauren), or one thing (#apple-homeview), which is shown in everyone's list.
+function show(people, things) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const person = people.find((one) => one.id === id) ?? EVERYONE;
+  const shown = things.filter(({ item }) => person === EVERYONE || item.for === person.id);
+
+  if (shown.length) list.replaceChildren(...shown.map(({ thing }) => thing));
+  else say('Nothing here yet.');
+  for (const whose of list.querySelectorAll('.whose')) whose.hidden = person !== EVERYONE;
+  for (const link of nav.children) link.ariaCurrent = link.hash === `#${person.id}` ? 'page' : null;
+  nav.querySelector('[aria-current]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  document.title = person === EVERYONE ? 'Wishlist' : `Wishlist: ${person.name}`;
+
+  // The browser looked for the address's thing before the list was here, so look again.
+  things.find(({ item }) => item.id === id)?.thing.scrollIntoView();
+}
+
+/* Start */
+
+async function load(file) {
+  const response = await fetch(`data/${file}`, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${file}: ${response.status}`);
+  return response.json();
+}
+
 try {
-  const response = await fetch('data/items.json', { cache: 'no-cache' });
-  if (!response.ok) throw new Error(response.statusText);
-  const items = await response.json();
-  if (items.length) {
-    list.replaceChildren(...items.map((item) => buildThing({ ...item, name: neat(item.name), description: neat(item.description) })));
-    // The browser looked for the address's item before the list was here, so look again.
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  } else {
-    say('Nothing here yet.');
-  }
+  const [people, items] = await Promise.all([load('people.json'), load('items.json')]);
+  const things = items.map((item) => ({
+    item,
+    thing: buildThing(
+      { ...item, name: neat(item.name), description: neat(item.description) },
+      people.find((one) => one.id === item.for),
+    ),
+  }));
+  nav.append(...[EVERYONE, ...people].map(({ id, name }) => el('a', { href: `#${id}`, textContent: name })));
+  addEventListener('hashchange', () => {
+    if (viewer.open) viewer.close();
+    scrollTo(0, 0);
+    show(people, things);
+  });
+  show(people, things);
 } catch (error) {
   console.error(error);
   say('The wishlist could not be loaded. Refresh the page to try again.');

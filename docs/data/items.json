@@ -1,6 +1,7 @@
 [
   {
     "id": "belkin-iphone-mount",
+    "for": "wally",
     "name": "Belkin iPhone Mount for Apple TV",
     "price": null,
     "link": "https://www.amazon.com.au/dp/B0CXDYB3NC",
@@ -14,6 +15,7 @@
   },
   {
     "id": "ryobi-workshop-blower",
+    "for": "wally",
     "name": "Ryobi 18V ONE+ Workshop Blower",
     "price": 69,
     "link": "https://www.bunnings.com.au/ryobi-18v-one-workshop-blower-tool-only_p6210741",
@@ -26,6 +28,7 @@
   },
   {
     "id": "bok-sail-away-towel",
+    "for": "wally",
     "name": "Bok Beach Life Sail Away Towel",
     "price": 49.99,
     "link": "https://bokbeachlife.com.au/collections/sand-free-beach-towels/products/sail-away-sand-free-towel",
@@ -39,6 +42,7 @@
   },
   {
     "id": "apple-homeview",
+    "for": "wally",
     "name": "Apple HomeView",
     "price": 449,
     "link": "https://www.apple.com/au/shop/buy-home/apple-homeview",

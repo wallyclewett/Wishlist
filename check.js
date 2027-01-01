@@ -7,12 +7,21 @@ const photosDir = path.join(dataDir, 'photos');
 const MAX_PHOTO_KB = 600;
 const MAX_NAME = 80; // Characters. Names are set in large type.
 const MAX_DESCRIPTION = 300; // Characters.
-const FIELDS = ['id', 'name', 'price', 'link', 'description', 'photos'];
+const FIELDS = ['id', 'for', 'name', 'price', 'link', 'description', 'photos'];
 
 const problems = [];
 const items = JSON.parse(fs.readFileSync(path.join(dataDir, 'items.json'), 'utf8'));
-const ids = new Set();
+const people = JSON.parse(fs.readFileSync(path.join(dataDir, 'people.json'), 'utf8'));
+const ids = new Set(['everyone']); // People and items share one set, as both are web addresses.
 const used = new Set();
+
+people.forEach((person, i) => {
+  const check = (ok, message) => ok || problems.push(`person ${person.id ?? i + 1}: ${message}`);
+  check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(person.id), 'id must be lower-case words joined by hyphens');
+  check(!ids.has(person.id), 'id is used twice');
+  check(typeof person.name === 'string' && person.name.trim(), 'name is missing');
+  ids.add(person.id);
+});
 
 items.forEach((item, i) => {
   const check = (ok, message) => ok || problems.push(`${item.id ?? `item ${i + 1}`}: ${message}`);
@@ -20,6 +29,7 @@ items.forEach((item, i) => {
 
   check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id), 'id must be lower-case words joined by hyphens');
   check(!ids.has(item.id), 'id is used twice');
+  check(people.some((person) => person.id === item.for), '"for" must be the id of someone in people.json');
   check(typeof item.name === 'string' && item.name.trim(), 'name is missing');
   check(!(item.name?.length > MAX_NAME), `name is over ${MAX_NAME} characters`);
   check(item.price === null || (Number.isFinite(item.price) && item.price >= 0), 'price must be a number, or null if unknown');
